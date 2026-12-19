@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Хиджама по сунне</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="demo-bar">Демо-концепт для @dobriy_daduew. Цены и расписание условные</div>
+
+<header class="hero">
+  <svg class="hero-cups" viewBox="0 0 220 120" aria-hidden="true">
+    <g fill="none" stroke="#c9a45c" stroke-width="2">
+      <path d="M20 40h50l-6 40a19 19 0 0 1-38 0z" fill="rgba(201,164,92,.12)"/><path d="M45 28v12M38 28h14"/>
+      <path d="M85 30h50l-6 46a19 19 0 0 1-38 0z" fill="rgba(201,164,92,.12)"/><path d="M110 18v12M103 18h14"/>
+      <path d="M150 40h50l-6 40a19 19 0 0 1-38 0z" fill="rgba(201,164,92,.12)"/><path d="M175 28v12M168 28h14"/>
+    </g>
+  </svg>
+  <p class="eyebrow">Лечение по сунне</p>
+  <h1>Хиджама по сунне</h1>
+  <p class="lead">Выберите услугу и удобное время. Мастер увидит заявку и подтвердит запись.</p>
+  <a class="btn" href="#book">Записаться</a>
+</header>
+
+<main>
+<section id="services">
+  <h2>Услуги</h2>
+  <p class="note">Цены условные, для демонстрации.</p>
+  <div id="svc-list" class="cards"></div>
+</section>
+
+<section id="book">
+  <h2>Онлайн-запись</h2>
+  <div class="step"><h3><span>1</span> Услуга</h3><div id="svc-pick" class="pills"></div></div>
+  <div class="step"><h3><span>2</span> Дата</h3>
+    <p class="legend"><i class="lg sunna"></i> рекомендованные дни по сунне (17, 19, 21 числа лунного месяца) <i class="lg off"></i> выходной</p>
+    <div id="days" class="days"></div>
+  </div>
+  <div class="step"><h3><span>3</span> Время</h3><div id="slots" class="slots"><p class="hint">Сначала выберите дату.</p></div></div>
+  <div class="step"><h3><span>4</span> Ваши данные</h3>
+    <form id="form" autocomplete="off">
+      <label>Имя<input id="f-name" required placeholder="Как к вам обращаться"></label>
+      <label>Телефон<input id="f-phone" required type="tel" inputmode="tel" placeholder="+7 ___ ___-__-__"></label>
+      <fieldset><legend>Пол пациента</legend>
+        <label class="radio"><input type="radio" name="g" value="m" checked> Мужчина</label>
+        <label class="radio"><input type="radio" name="g" value="f"> Женщина</label>
+      </fieldset>
+      <p id="f-note" class="info" hidden>Для женщин запись к сестре-специалисту. Мы укажем это в заявке.</p>
+      <button class="btn" type="submit">Записаться</button>
+    </form>
+  </div>
+  <div id="result" class="result" hidden>
+    <h3>Заявка готова</h3>
+    <p>Скопируйте текст и отправьте его мастеру в WhatsApp. Кнопка ниже сделает это за один шаг.</p>
+    <pre id="msg"></pre>
+    <button id="wa" class="btn" type="button">Скопировать и отправить в WhatsApp</button>
+    <p id="copied" class="hint" hidden>Текст скопирован. Вставьте его в чат WhatsApp.</p>
+    <p class="honest">В демо запись уходит в WhatsApp; в рабочей версии вам придёт уведомление в Telegram/WhatsApp, а время закроется автоматически.</p>
+  </div>
+</section>
+
+<section id="faq">
+  <h2>Как подготовиться</h2>
+  <ul id="prep" class="list"></ul>
+  <h2>Противопоказания</h2>
+  <ul id="contra" class="list"></ul>
+  <p class="note">Это общая информация, а не медицинская рекомендация. Уточните у мастера до записи. Хиджама не заменяет лечение у врача.</p>
+</section>
+
+<section id="master">
+  <button id="m-toggle" class="btn ghost" type="button" aria-expanded="false">Как это видит мастер</button>
+  <div id="m-panel" hidden>
+    <div class="panel">
+      <div class="panel-top"><b>Панель мастера</b><span class="tag">пример панели</span></div>
+      <h4>Сегодня</h4><ul id="m-today" class="rows"></ul>
+      <h4>Завтра</h4><ul id="m-tomorrow" class="rows"></ul>
+      <h4>Ближайший выходной</h4><p id="m-off" class="rows-off"></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>Демо-концепт. Все данные условные.</footer>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
