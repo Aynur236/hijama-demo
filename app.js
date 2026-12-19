@@ -21,7 +21,9 @@
   function hash(s) { var h = 7; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; }
   function isBusy(d, h) {
     if (extra.some(function (e) { return e.k === key(d) && e.h === h; })) return true;
-    return hash(key(d) + ":" + h) % 100 < 38;
+    var x = hash(key(d) + ":" + h);
+    x = Math.imul(x ^ (x >>> 16), 0x45d9f3b) >>> 0; x = (x ^ (x >>> 16)) >>> 0;
+    return x % 100 < 35;
   }
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   function fmt(d) { return d.getDate() + " " + MON[d.getMonth()]; }
